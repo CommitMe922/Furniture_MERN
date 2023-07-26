@@ -3,9 +3,11 @@ import Header from "../components/Header";
 
 // Importiere die 'FurnitureList'-Komponente aus dem '../components/FurnitureList'-Modul
 import FurnitureList from "../components/FurnitureList";
+import { useState } from "react";
 
 // Definiere die React-Komponente 'BigStuff'
 const BigStuff = () => {
+  const [categoryName, setCategoryName] = useState("gross");
   return (
     <>
       {/* Header-Bereich mit grauem Hintergrund */}
@@ -14,7 +16,7 @@ const BigStuff = () => {
         <Header />
       </section>
       {/* Zeige die 'FurnitureList'-Komponente mit der 'furnituresize' prop 'gross' an */}
-      <FurnitureList furnituresize={"gross"} />
+      <FurnitureList furnituresize={categoryName} />
     </>
   );
 };
