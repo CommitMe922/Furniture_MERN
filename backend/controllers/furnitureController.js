@@ -3,8 +3,8 @@
 // aus der '../helpers/cloudinaryHelper.js'-Datei
 import { Furniture } from "../models/PostModel.js";
 import {
-  uploadToCloudinary,
-  deleteFromCloudinary,
+  uploadToCloudinaryDirFurniture,
+  deleteFromCloudinaryDirFurniture,
 } from "../helpers/cloudinaryHelper.js";
 
 // Definiere die Funktion 'getAllFurniture', die alle Möbelstücke aus der Datenbank abruft
@@ -76,7 +76,14 @@ export const getAllFurnitureTwo = async (req, res) => {
   try {
     // Daten von außen über den Request erhalten
     const filters = req.query;
-    const sortBy = filters.sortBy; // Assuming the sortBy parameter is provided in the query string
+
+    // Beispiel Query:
+    // req.query = {
+    //   room: "Wohnzimmer",
+    //   size: "klein"
+    // };
+
+    const sortBy = filters.sortBy; // Zwischenspeichern der sortBy Query
 
     // Erstellen eines Filterobjekts für die Datenbankabfrage
     // Angenommen, die "key" in den Filtern entspricht dem Datenbankfeld
@@ -86,7 +93,11 @@ export const getAllFurnitureTwo = async (req, res) => {
         filterObject[key] = { $regex: new RegExp(filters[key], "i") };
       }
     }
-
+    // Output:
+    // filterObject = {
+    //   room: { $regex: /Wohnzimmmer/i },
+    //   size: { $regex: /klein/i }
+    // };
     let query = Furniture.find(filterObject);
 
     // Sortierung basierend auf dem sortBy-Schlüssel
@@ -134,7 +145,7 @@ export const addFurniture = async (req, res) => {
     }
 
     // Cloudinary-Upload-Stream-Ereignis mit Fehlerbehandlung
-    uploadToCloudinary(req.file.buffer, async (err, result) => {
+    uploadToCloudinaryDirFurniture(req.file.buffer, async (err, result) => {
       if (err) {
         // Bei einem Cloudinary-Upload-Fehler logge den Fehler in der Konsole und sende den Statuscode 500 zurück
         console.log("Cloudinary upload error:", err);
@@ -180,7 +191,7 @@ export const updateFurniture = async (req, res) => {
     // Prüfen, ob ein Bild in der Request vorhanden ist
     if (req.file) {
       // Cloudinary-Upload-Stream-Ereignis mit Fehlerbehandlung. Das neue Bild wird hochgeladen
-      uploadToCloudinary(req.file.buffer, async (err, result) => {
+      uploadToCloudinaryDirFurniture(req.file.buffer, async (err, result) => {
         if (err) {
           // Bei einem Cloudinary-Upload-Fehler logge den Fehler in der Konsole und sende den Statuscode 500 zurück
           console.log("Cloudinary upload error:", err);
@@ -193,7 +204,7 @@ export const updateFurniture = async (req, res) => {
           // Nach dem Upload der neuen Bilddatei, wird die alte Bilddatei gelöscht.
           // Die Bedingung überprüft, ob ein Bild in dem jeweiligen Furniture Item mit ImageID enthalten ist
           if (existingFurniture.image && existingFurniture.image.imageId) {
-            deleteFromCloudinary(existingFurniture.image.imageId);
+            deleteFromCloudinaryDirFurniture(existingFurniture.image.imageId);
           }
           // Das jeweilige Furniture Item wird überschrieben mit den neuen Bilddaten
           const updatedFurniture = await Furniture.findByIdAndUpdate(
@@ -253,7 +264,7 @@ export const deleteFurniture = async (req, res) => {
     // Prüfen, ob das gelöschte Möbelstück ein Bild hatte und ob eine Image-ID vorhanden ist
     if (deletedFurniture.image && deletedFurniture.image.imageId) {
       // Lösche das Bild aus Cloudinary mit der Image-ID
-      deleteFromCloudinary(deletedFurniture.image.imageId);
+      deleteFromCloudinaryDirFurniture(deletedFurniture.image.imageId);
     }
 
     // Sende das gelöschte Möbelstück als Antwort zurück und gebe es in der Konsole aus
