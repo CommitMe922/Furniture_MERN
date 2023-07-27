@@ -13,7 +13,7 @@ cloudinary.config({
 
 // Definiere die Funktion 'uploadToCloudinary', die eine Datei zu Cloudinary hochlädt
 // Die Funktion erhält den Datei-Buffer (fileBuffer) und einen Callback als Parameter
-export const uploadToCloudinary = (fileBuffer, callback) => {
+export const uploadToCloudinaryDirFurniture = (fileBuffer, callback) => {
   // Rufe den Cloudinary-Uploader auf und übergebe das 'image'-Ressourcentyp und den Ordner 'MyFurniture'
   // Der Callback wird ausgeführt, wenn der Upload abgeschlossen ist
   cloudinary.uploader
@@ -23,7 +23,7 @@ export const uploadToCloudinary = (fileBuffer, callback) => {
 
 // Definiere die Funktion 'deleteFromCloudinary', die ein Bild mit der angegebenen Image-ID aus Cloudinary löscht
 // Die Funktion erhält die Image-ID als Parameter
-export const deleteFromCloudinary = (imageId) => {
+export const deleteFromCloudinaryDirFurniture = (imageId) => {
   // Rufe den Cloudinary-Uploader auf und übergebe die Image-ID, die gelöscht werden soll
   // Ein Callback wird ausgeführt, um den Erfolg oder Fehler des Löschvorgangs zu behandeln
   cloudinary.uploader.destroy(imageId, (err) => {
